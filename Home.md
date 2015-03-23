@@ -11,6 +11,6 @@ The rules of the road:
 * An `IConsumer` can be shared, but be aware that a call to `ReserveAsync` will block future calls on the connection until:
   * A job is reserved
   * The server responds with DEADLINE_SOON (ReserveAsync returns null)
-  * The reserve command times out
+  * The reserve command times out (`ReserveAsync` throws a `TimeoutException`)
 
-* A worker is a dedicated TCP connection which reserves jobs in a loop. A worker calls a delegate you provide as soon as a job is reserved. You dispose the worker to stop the connection.
+* A worker is a dedicated TCP connection which reserves jobs in a loop. A worker is created with a delgate with signature `Func<IWorker, Job, Task>`. As soon a job is reserved, the delegate is called. _The delegate is responsible for calling `IWorker.DeleteAsync()` to delete the job_. You dispose the worker to stop the connection.
