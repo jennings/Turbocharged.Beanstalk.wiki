@@ -6,6 +6,8 @@ Workers are little self-contained job processors. They're so cute. Workers spend
    2. `delete`, `release`, or `bury`
 3. Back to step 1
 
+Stop the worker by disposing the return value of `ConnectWorkerAsync` (it returns a `Task<IDisposable>`, so you must await it to get the disposal token).
+
 ## Scheduling
 
 By default, your WorkerFunc will be called in the same SynchronizationContext as `ConnectWorkerAsync` was called in. If you don't need this, you can explicitly to be the default TaskScheduler:
